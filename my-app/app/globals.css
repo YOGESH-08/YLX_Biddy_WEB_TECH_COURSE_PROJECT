@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-heading: "Gill Sans", "Trebuchet MS", sans-serif;
+  --background: 42 40% 98%;
+  --foreground: 170 42% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 170 42% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 170 42% 12%;
+  --primary: 171 78% 28%;
+  --primary-foreground: 46 60% 97%;
+  --secondary: 36 55% 92%;
+  --secondary-foreground: 170 42% 12%;
+  --muted: 48 40% 94%;
+  --muted-foreground: 171 16% 35%;
+  --accent: 160 30% 92%;
+  --accent-foreground: 170 42% 12%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 158 20% 85%;
+  --input: 158 20% 85%;
+  --ring: 171 78% 28%;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 170 42% 9%;
+  --foreground: 46 60% 97%;
+  --card: 170 42% 11%;
+  --card-foreground: 46 60% 97%;
+  --popover: 170 42% 11%;
+  --popover-foreground: 46 60% 97%;
+  --primary: 165 70% 42%;
+  --primary-foreground: 170 42% 11%;
+  --secondary: 166 25% 18%;
+  --secondary-foreground: 46 60% 97%;
+  --muted: 166 25% 18%;
+  --muted-foreground: 164 10% 70%;
+  --accent: 166 25% 18%;
+  --accent-foreground: 46 60% 97%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 166 25% 20%;
+  --input: 166 25% 20%;
+  --ring: 165 70% 42%;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    background-image:
+      radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.12), transparent 24%);
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}

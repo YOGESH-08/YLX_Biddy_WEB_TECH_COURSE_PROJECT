@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const productController_1 = require("../controllers/productController");
+const auth_1 = require("../middleware/auth");
+const rateLimiter_1 = require("../middleware/rateLimiter");
+const router = express_1.default.Router();
+router.get('/', productController_1.getProducts);
+router.get('/:id', productController_1.getProductById);
+router.post('/', auth_1.ensureAuth, productController_1.createProduct);
+router.put('/:id', auth_1.ensureAuth, productController_1.replaceProduct);
+router.patch('/:id', auth_1.ensureAuth, productController_1.patchProduct);
+router.patch('/:id/select-interest', auth_1.ensureAuth, productController_1.selectInterestedUser);
+router.delete('/:id', auth_1.ensureAuth, productController_1.deleteProduct);
+router.post('/:id/buy', auth_1.ensureAuth, (0, rateLimiter_1.rateLimiter)(5, 60), productController_1.buyProduct);
+router.post('/:id/bid', auth_1.ensureAuth, (0, rateLimiter_1.rateLimiter)(10, 60), productController_1.placeBid);
+exports.default = router;
